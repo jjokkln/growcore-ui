@@ -61,8 +61,8 @@ Drei Arten, drei Texte. Jede hat eine Handlung.
   hilft: „Die Datei ist größer als 10 MB. Bitte eine kleinere Datei wählen.“
   Ohne Ausweg ist es keine Fehlermeldung, sondern ein Achselzucken.
 - **Eingaben behalten.** Nach einem Fehler bleibt alles Eingetippte stehen.
-- **Prüfen beim Verlassen,** nicht bei jedem Tastendruck. Ein Feld, das schon
-  beim ersten Buchstaben rot wird, schimpft, bevor der Nutzer fertig ist.
+- **Prüfen beim Tippen,** aber nicht beim ersten Buchstaben rot werden: Haken
+  sofort, Fehler erst nach kurzer Tipp-Pause (Kapitel Formular).
 - **Seitenfehler mit „Erneut versuchen“.** Bei Netzfehlern lädt dieser Knopf
   den Teil neu, nicht die ganze Seite. Technische Codes höchstens klein darunter.
 - Formular mit mehreren Fehlern: oben eine Zusammenfassung mit Links zu den

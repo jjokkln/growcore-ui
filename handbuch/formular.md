@@ -35,7 +35,7 @@ um sinnvoll zu antworten?“. Alles andere klärt das erste Gespräch.
 
 **Grundausstattung**
 - Kontaktformular mit Name, E-Mail und Nachricht; Telefon und Firma optional
-- Prüfung beim Verlassen eines Feldes, Fehlermeldung direkt am Feld
+- Prüfung beim Tippen: Haken sofort, Fehlermeldung direkt am Feld nach kurzer Pause
 - Knopf mit Zuständen: bereit, sendet, gesendet, fehlgeschlagen (`aktion-knopf`)
 - Erfolgsansicht an derselben Stelle, mit dem nächsten Schritt
 - Spam-Schutz ohne Drittanbieter (Honigtopf-Feld, Zeitprüfung, serverseitige
@@ -59,10 +59,13 @@ um sinnvoll zu antworten?“. Alles andere klärt das erste Gespräch.
 - **Nur nötige Felder.** Drei Felder sind der Normalfall. Jedes weitere Feld
   braucht einen Grund, der die Antwort besser macht. Anrede, Faxnummer und
   „Wie haben Sie uns gefunden?“ als Pflicht haben keinen.
-- **Prüfen beim Verlassen, nicht beim Tippen.** Wer „max@“ tippt, ist noch nicht
-  fertig. Der Fehler erscheint beim Verlassen des Feldes (in CSS `:user-invalid`).
-  Steht ein Fehler einmal da, verschwindet er beim Tippen, sobald die Eingabe
-  stimmt.
+- **Prüfen beim Tippen, loben sofort, mahnen mit Pause** (Lenny, 2026-12-13).
+  Die Prüfung läuft bei jeder Eingabe. Stimmt sie, steht sofort der Haken am
+  Feld. Kann sie nicht mehr stimmen (Buchstabe in der Telefonnummer, zu lang),
+  steht der Fehler sofort. Ist sie nur unfertig („max@“), kommt der Fehler erst
+  nach 600 ms Tipp-Pause oder beim Verlassen. Steht ein Fehler, verschwindet er
+  beim Tippen, sobald die Eingabe stimmt. Ein leeres Feld wird nie rot, bevor
+  jemand darin getippt hat. Ansage für Screenreader entprellt (`aria-live`).
 - **Fehler sagen, was zu tun ist.** „Bitte eine E-Mail-Adresse mit @ angeben“
   statt „Ungültige Eingabe“. Roter Rand allein reicht nie, der Text gehört dazu.
 - **Nichts geht verloren.** Schlägt das Senden fehl, bleiben alle Eingaben
@@ -132,7 +135,8 @@ um sinnvoll zu antworten?“. Alles andere klärt das erste Gespräch.
 
 - [ ] Nur nötige Felder, Label über dem Feld, eine Spalte
 - [ ] Pflicht oder optional erkennbar, ohne Legende zu suchen
-- [ ] Prüfung beim Verlassen, Fehlertext am Feld mit Handlungsanweisung
+- [ ] Prüfung beim Tippen (Haken sofort, Fehler nach 600 ms Pause oder sofort bei
+      Unmöglichem), Fehlertext am Feld mit Handlungsanweisung
 - [ ] `type`, `autocomplete`, `inputmode` gesetzt, auf dem Handy getestet
 - [ ] Knopf nennt die Handlung, sperrt nach dem Klick, Eingaben bleiben bei Fehler
 - [ ] Erfolgsansicht an derselben Stelle, Fokus auf ihrer Überschrift
