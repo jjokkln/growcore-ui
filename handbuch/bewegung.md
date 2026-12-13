@@ -59,9 +59,24 @@ Alle Werte kommen aus `lib/motion/tokens.ts`, nie aus dem Kopf.
 Drei Faustregeln: **Abgang dauert rund 70 % des Auftritts** (wer geht, soll nicht
 aufhalten). **Weiter Weg, mehr Zeit**, aber nie über `DAUER.lg` für Bedienelemente.
 **Linear nur, wenn die Bewegung am Scrollen hängt** (`scrub`), sonst wirkt sie
-mechanisch. Federnde oder hüpfende Kurven (`elastic`, `bounce`) passen nicht zu
-B2B; die einzige Ausnahme ist ein kleines Aufploppen (`back.out(2)`) bei
-Punkten, die eine Linie erreicht.
+mechanisch. Hüpfende und mehrfach nachschwingende Kurven (`elastic`, `bounce`)
+passen nicht zu B2B.
+
+**Kleine Dosis Feder, auch in Apps** (Lenny, 2026-12-13). Ein einmaliges,
+kleines Überschwingen (`back.out(1.6)`, höchstens `DAUER.md`) ist erlaubt bei:
+
+- **Erfolg am Ende eines Ablaufs:** Haken oder Erfolgssymbol kommt leicht
+  federnd an (Absenden, Buchung, Upload fertig).
+- **Etwas hat sich geändert:** Zähler oder Abzeichen ploppt einmal auf
+  (Warenkorb, Benachrichtigung, neue Zeile im Status).
+- **Punkte, die eine Linie erreicht** (`back.out(2)`, Baustein `ablauf`).
+- **Drücken:** Der Knopf drückt sich ein (`scale(0.98)`) und kommt ohne
+  Nachschwingen zurück.
+
+Nie federnd: Dialog, Schublade, Menü, Navigation, Tabelle, Formularfeld, alles,
+was man hundertmal am Tag sieht. Kein Ausholen vor der Bewegung, keine
+Bogenbahnen, kein nachgebautes Gummiband. Bei „Bewegung reduzieren“ entfällt
+die Feder.
 
 ## Choreografie
 
@@ -118,7 +133,8 @@ oder das Öffnen eines Popovers bleiben CSS.
 
 - Drücken: `scale(0.98)` per CSS `:active`, sofort.
 - Arbeiten: Ladekreis **im** Knopf, Breite bleibt, Knopf gesperrt (`aktion-knopf`).
-- Erfolg: Haken zeichnet sich (`DAUER.md`), Text wechselt, nach 2,4 s zurück.
+- Erfolg: Haken zeichnet sich (`DAUER.md`) und darf einmal leicht überschwingen
+  (`back.out(1.6)`), Text wechselt, nach 2,4 s zurück.
 - Fehler: einmal schütteln (`x: [-6, 6, -4, 4, 0]`), Meldung am Feld.
 - Vorübergehendes: Meldung von unten (`meldung`), höchstens drei.
 
