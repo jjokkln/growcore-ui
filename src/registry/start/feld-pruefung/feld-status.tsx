@@ -26,7 +26,16 @@ const STIL = `
 @media (prefers-reduced-motion:reduce){.gc-fp-haken[data-an],.gc-fp-haken[data-an] path{animation:none}}
 `
 
-export function FeldHaken({ sichtbar, className }: { sichtbar: boolean; className?: string }) {
+/** `groesse` (px oder CSS-Länge) für große Erfolgs-Haken, etwa in einer Danke-Ansicht. */
+export function FeldHaken({
+  sichtbar,
+  className,
+  groesse,
+}: {
+  sichtbar: boolean
+  className?: string
+  groesse?: number | string
+}) {
   if (!sichtbar) return null
   return (
     <>
@@ -42,6 +51,7 @@ export function FeldHaken({ sichtbar, className }: { sichtbar: boolean; classNam
         strokeLinejoin="round"
         aria-hidden
         data-an=""
+        style={groesse === undefined ? undefined : { width: groesse, height: groesse }}
         className={['gc-fp-haken', className].filter(Boolean).join(' ')}
       >
         <path d="M5 12.5l4.5 4.5L19 7.5" />
