@@ -714,6 +714,30 @@
       "docs": "Ausführen: `node --test scripts/*.test.mjs`. Empfohlen in package.json: \"test\": \"node --test scripts/*.test.mjs\". Anpassen nur die vier Listen oben in der Datei; ein neues Projekt lässt SEITEN_UEBER_BUDGET leer."
     },
     {
+      "name": "feld-pruefung",
+      "type": "registry:block",
+      "title": "Feld-Prüfung",
+      "description": "Prüfen beim Tippen: Haken sofort, Fehler nach 600 ms Pause oder sofort bei Unmöglichem, nie vor der ersten Eingabe. Dazu tolerante Eingabe (Telefon, IBAN, PLZ, Mail, Betrag in jeder Schreibweise), IBAN in Vierergruppen, Haken mit kleiner Feder, Fehlerzeile mit aria-live. Ohne GSAP.",
+      "files": [
+        {
+          "path": "src/registry/start/feld-pruefung/eingabe.ts",
+          "type": "registry:lib",
+          "target": "lib/feld-pruefung/eingabe.ts"
+        },
+        {
+          "path": "src/registry/start/feld-pruefung/use-feld-pruefung.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-feld-pruefung.ts"
+        },
+        {
+          "path": "src/registry/start/feld-pruefung/feld-status.tsx",
+          "type": "registry:component",
+          "target": "components/feld-status.tsx"
+        }
+      ],
+      "docs": "Regel: handbuch/formular.md („Prüfen beim Tippen“). Je Feld ein useFeldPruefung mit einer Prüfung aus lib/feld-pruefung/eingabe.ts, {...p.feld} aufs Feld, FeldHaken im relative-Rahmen, FeldFehler darunter, aria-describedby auf die Fehlerzeile. Beim Absenden pruefeJetzt() für jedes Feld, Fokus auf das erste falsche. Auf dem Server dieselben *Normal-Funktionen, gespeichert wird normalisiert."
+    },
+    {
       "name": "lead-formular",
       "type": "registry:block",
       "title": "Lead-Formular",

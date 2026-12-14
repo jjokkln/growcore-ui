@@ -3,7 +3,7 @@ titel: Formular
 gruppe: muster
 kurz: Anfragen und Eingaben aufnehmen, mit so wenig Feldern und Hürden wie möglich.
 stichworte: [formular, kontaktformular, anfrage, eingabefeld, validierung, fehlermeldung, pflichtfeld, datenschutz, spamschutz, absenden]
-bausteine: [aktion-knopf, aufklappen]
+bausteine: [aktion-knopf, aufklappen, feld-pruefung]
 demo: [formular]
 stand: 2026-10-02
 ---
@@ -66,6 +66,8 @@ um sinnvoll zu antworten?“. Alles andere klärt das erste Gespräch.
   nach 600 ms Tipp-Pause oder beim Verlassen. Steht ein Fehler, verschwindet er
   beim Tippen, sobald die Eingabe stimmt. Ein leeres Feld wird nie rot, bevor
   jemand darin getippt hat. Ansage für Screenreader entprellt (`aria-live`).
+  Baustein: `feld-pruefung` (Hook, Haken, Fehlerzeile, tolerante Eingabe für
+  Telefon, IBAN, PLZ, Mail, Betrag).
 - **Fehler sagen, was zu tun ist.** „Bitte eine E-Mail-Adresse mit @ angeben“
   statt „Ungültige Eingabe“. Roter Rand allein reicht nie, der Text gehört dazu.
 - **Nichts geht verloren.** Schlägt das Senden fehl, bleiben alle Eingaben
