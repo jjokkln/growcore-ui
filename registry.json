@@ -714,6 +714,20 @@
       "docs": "Ausführen: `node --test scripts/*.test.mjs`. Empfohlen in package.json: \"test\": \"node --test scripts/*.test.mjs\". Anpassen nur die vier Listen oben in der Datei; ein neues Projekt lässt SEITEN_UEBER_BUDGET leer."
     },
     {
+      "name": "agentur-vermerk",
+      "type": "registry:component",
+      "title": "Agentur-Vermerk",
+      "description": "„Designed and developed by lenny helps“ mit Bildmarke, verlinkt auf lennyhelps.de. Für den Footer jeder Website von Lenny Helps.",
+      "files": [
+        {
+          "path": "src/registry/start/agentur-vermerk/agentur-vermerk.tsx",
+          "type": "registry:component",
+          "target": "components/agentur-vermerk.tsx"
+        }
+      ],
+      "docs": "Bildmarke src/registry/start/agentur-vermerk/logo-marke.png nach public/lennyhelps/logo-marke.png kopieren (die Registry trägt keine Binärdateien). Im unteren Footer-Streifen einsetzen, Farbe über className."
+    },
+    {
       "name": "feld-pruefung",
       "type": "registry:block",
       "title": "Feld-Prüfung",
